@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Java WebChat</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">J</span>
+      <div>
+        <strong>Java WebChat</strong>
+        <span>Rooms, chat, camera, screen</span>
+      </div>
+    </div>
+
+    <form id="join-form" class="join-form">
+      <label>
+        Display name
+        <input id="name-input" maxlength="32" autocomplete="name" placeholder="Enter your name" required>
+      </label>
+      <label>
+        Room
+        <input id="room-input" maxlength="48" autocomplete="off" value="lobby">
+      </label>
+      <button id="join-button" type="submit" disabled>Join room</button>
+    </form>
+
+    <section>
+      <h2>People</h2>
+      <ul id="people-list" class="people-list"></ul>
+    </section>
+  </aside>
+
+  <main class="app">
+    <section class="stage">
+      <div class="topbar">
+        <div>
+          <span id="room-label">Not connected</span>
+          <strong id="status-label">Ready</strong>
+        </div>
+        <div class="controls">
+          <button id="camera-button" type="button" disabled>Camera</button>
+          <button id="screen-button" type="button" disabled>Share screen</button>
+          <button id="mute-button" type="button" disabled>Mute</button>
+        </div>
+      </div>
+
+      <div id="video-grid" class="video-grid">
+        <article class="tile local-tile">
+          <video id="local-video" autoplay muted playsinline></video>
+          <div id="local-avatar" class="avatar" aria-hidden="true"></div>
+          <span>You</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="chat">
+      <ol id="messages" class="messages"></ol>
+      <form id="chat-form" class="chat-form">
+        <input id="chat-input" autocomplete="off" maxlength="500" placeholder="Join a room to chat" disabled>
+        <button id="send-button" type="submit" disabled>Send</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
